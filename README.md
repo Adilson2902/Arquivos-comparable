@@ -25,3 +25,13 @@ Caneta,3.40
 ```
 
 [Main.java](src/program/Main.java) valida o arquivo, [Product.java](src/entities/Product.java) compara os preços e [ProductService.java](src/services/ProductService.java) encontra o máximo entre objetos comparáveis. O exercício usa `Double` e guarda a lista em memória.
+
+## Análise de catálogo
+
+Importe a lista lida pelo exercício Java, encontre empates no topo e simule o custo de uma compra.
+
+Baixe o repositório e abra [o painel local](catalogo/index.html) no navegador. O exemplo já vem preenchido. Use nome,preço com ponto decimal. Acrescente uma terceira coluna opcional de quantidade, como Caneta,3.40,10. Use **Fixar referência**, altere os parâmetros e clique em **Analisar** para comparar os indicadores.
+
+Até 500 linhas. Valores em reais com até duas casas decimais. Desconto arredondado no preço unitário e aplicado antes da multiplicação. O ranking mantém a ordem de entrada nos empates. A análise roda localmente e não altera a aplicação. Use dados fictícios. O CSV respeita a busca e a ordenação. O JSON inclui toda a entrada e os parâmetros.
+
+Para testar o cálculo com Node.js 18 ou superior, execute `node --test catalogo/catalogo.test.cjs`.

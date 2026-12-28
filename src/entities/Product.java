@@ -27,7 +27,7 @@ public class Product implements Comparable<Product>{
 
 	@Override
 	public String toString() {
-		return Nome + ","+ String.format("%.2f", Price);
+		return Nome + ","+ String.format(java.util.Locale.US, "%.2f", Price);
 	}
 
 

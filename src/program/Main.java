@@ -9,18 +9,16 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
 
 public class Main {
     public static Product mostExpensive(Path file) throws IOException {
-        List<Product> products = new ArrayList<>();
+        Product best = null;
         try (BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
             int number = 0;
             String line;
             while ((line = reader.readLine()) != null) {
                 number++;
+                if (number == 1 && line.startsWith("\uFEFF")) line = line.substring(1);
                 if (line.trim().isEmpty()) continue;
                 String[] parts = line.split(",", -1);
                 if (parts.length != 2 || parts[0].trim().isEmpty()) {
@@ -35,15 +33,15 @@ public class Main {
                 if (!Double.isFinite(price) || price < 0) {
                     throw new IllegalArgumentException("Preço inválido na linha " + number);
                 }
-                products.add(new Product(parts[0].trim(), price));
+                Product product = new Product(parts[0].trim(), price == 0 ? 0.0 : price);
+                best = best == null ? product : ProductService.maxOf(best, product);
             }
         }
-        if (products.isEmpty()) throw new IllegalArgumentException("Arquivo sem produtos.");
-        return ProductService.max(products);
+        if (best == null) throw new IllegalArgumentException("Arquivo sem produtos.");
+        return best;
     }
 
     public static void main(String[] args) {
-        Locale.setDefault(Locale.US);
         try {
             Path input = Paths.get(args.length == 0 ? "teste.txt" : args[0]);
             System.out.println("MAX:");

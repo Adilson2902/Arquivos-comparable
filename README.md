@@ -2,6 +2,12 @@
 
 Exercício de Java que combina leitura de arquivos, tipos genéricos e ordenação natural. O programa recebe uma lista de produtos e encontra o de maior preço em uma passagem pela coleção. Um empate preserva o primeiro item.
 
+## Leitura incremental
+
+A leitura conserva apenas o melhor produto e a linha em processamento. O consumo de memória adicional depende do tamanho da maior linha. Uma marca de ordem de bytes UTF-8 (BOM) no início é ignorada. O preço na saída usa ponto decimal independentemente da região configurada no sistema.
+
+Execute `javac -encoding UTF-8 -d out -sourcepath src test/CatalogoTeste.java && java -ea -cp out CatalogoTeste` para conferir empates, arquivos com BOM e falhas de leitura.
+
 ## Executar
 
 Com JDK 8 ou superior, execute na raiz do projeto.
@@ -24,7 +30,7 @@ Caderno,12.50
 Caneta,3.40
 ```
 
-[Main.java](src/program/Main.java) valida o arquivo, [Product.java](src/entities/Product.java) compara os preços e [ProductService.java](src/services/ProductService.java) encontra o máximo entre objetos comparáveis. O exercício usa `Double` e guarda a lista em memória.
+[Main.java](src/program/Main.java) valida o arquivo, [Product.java](src/entities/Product.java) compara os preços e [ProductService.java](src/services/ProductService.java) encontra o máximo entre objetos comparáveis. O exercício usa `Double` para o preço.
 
 ## Análise de catálogo
 
